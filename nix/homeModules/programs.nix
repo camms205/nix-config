@@ -14,6 +14,7 @@ with lib;
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
+      czkawka
       discord
       # jellyfin-media-player
       libreoffice

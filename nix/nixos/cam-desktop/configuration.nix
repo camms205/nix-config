@@ -29,6 +29,7 @@ in
     user = {
       name = user;
       extraGroups = [
+        "wireshark"
         "libvirtd"
         "dialout"
         "podman"
@@ -93,6 +94,10 @@ in
       protontricks.enable = true;
     };
     virt-manager.enable = true;
+    wireshark = {
+      enable = true;
+      package = pkgs.wireshark-qt;
+    };
   };
 
   virtualisation = {
@@ -111,7 +116,6 @@ in
     brightnessctl
     distrobox
     crosspipe
-    limo
     mangohud
     podman-compose
     podman-tui

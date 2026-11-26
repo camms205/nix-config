@@ -35,6 +35,9 @@
     niri.inputs.nixpkgs.follows = "nixpkgs";
     dankMaterialShell.url = "github:AvengeMedia/DankMaterialShell";
     dankMaterialShell.inputs.nixpkgs.follows = "nixpkgs";
+
+    helium-flake.url = "github:oxcl/nix-flake-helium-browser";
+    helium-flake.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -45,6 +48,7 @@
         inherit inputs;
         withOverlays = [
           (_: _: { inherit (outputs) nixosConfigurations; })
+          inputs.helium-flake.overlays.default
         ];
       }
     );
