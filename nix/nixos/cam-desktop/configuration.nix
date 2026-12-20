@@ -94,10 +94,7 @@ in
       protontricks.enable = true;
     };
     virt-manager.enable = true;
-    wireshark = {
-      enable = true;
-      package = pkgs.wireshark-qt;
-    };
+    wireshark.enable = true;
   };
 
   virtualisation = {
@@ -112,6 +109,7 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    tennoscope
     adwaita-icon-theme
     brightnessctl
     distrobox
